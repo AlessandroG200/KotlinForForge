@@ -24,7 +24,7 @@ val kffVersion = property("kff_version") as String
 val kffMaxVersion = property("kff_max_version") as String
 
 version = kffVersion
-group = "thedarkcolour"
+group = "dev.alessandro"
 
 tasks.wrapper {
     distributionType = Wrapper.DistributionType.BIN
@@ -32,7 +32,7 @@ tasks.wrapper {
 
 allprojects {
     version = kffVersion
-    group = "thedarkcolour"
+    group = "dev.alessandro"
 
     repositories {
         mavenCentral()
@@ -205,7 +205,14 @@ for (projectName in forgeProjects + neoForgeProjects) {
                 from(components["java"])
             }
             repositories {
-                maven(rootProject.file("site"))
+                maven {
+                    name = "GitHubPackages"
+                    url = uri("https://maven.pkg.github.com/AlessandroG200/KotlinForForge")
+                    credentials {
+                        username = project.findProperty("gpr.user") as String? ?: System.getenv("GITHUB_ACTOR")
+                        password = project.findProperty("gpr.key") as String? ?: System.getenv("GITHUB_TOKEN")
+                    }
+                }
             }
         }
     }
@@ -311,7 +318,14 @@ for ((projectName, modules) in listOf(
                 from(components["java"])
             }
             repositories {
-                maven(rootProject.file("site"))
+                maven {
+                    name = "GitHubPackages"
+                    url = uri("https://maven.pkg.github.com/AlessandroG200/KotlinForForge")
+                    credentials {
+                        username = project.findProperty("gpr.user") as String? ?: System.getenv("GITHUB_ACTOR")
+                        password = project.findProperty("gpr.key") as String? ?: System.getenv("GITHUB_TOKEN")
+                    }
+                }
             }
         }
     }
@@ -373,30 +387,6 @@ tasks.assemble {
 //
 
 val supportedMcVersions = listOf("1.19.3", "1.19.4", "1.20", "1.20.1", "1.20.2")
-
-publishMods {
-    file = allJar.flatMap { it.archiveFile }
-
-    changelog = getChangelogText()
-    type = STABLE
-    modLoaders.addAll("forge", "neoforge")
-    displayName = "Kotlin for Forge $kffVersion"
-
-    curseforge {
-        projectId = "351264"
-        projectSlug = "kotlin-for-forge"
-        accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
-        minecraftVersions.addAll(supportedMcVersions)
-        javaVersions.add(JavaVersion.VERSION_17)
-        client = true
-        server = true
-    }
-    modrinth {
-        projectId = "ordsPcFz"
-        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
-        minecraftVersions.addAll(supportedMcVersions)
-    }
-}
 
 fun getChangelogText(): String {
     val file = file("changelog.md")
