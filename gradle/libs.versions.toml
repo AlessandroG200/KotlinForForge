@@ -3,7 +3,7 @@
 # https://github.com/JetBrains/kotlin
 # https://github.com/Kotlin/kotlinx.coroutines
 # https://github.com/Kotlin/kotlinx.serialization
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 coroutines = "1.11.0"
 serialization = "1.13.0"
 
@@ -22,7 +22,7 @@ asm = "9.5"
 night-config = "3.7.1"
 
 # Gradle
-moddev = "2.0.71"
+moddev = "2.0.148"
 mod-publish-plugin = "2.2.1"
 ideaext = "1.1.9"
 shadow = "9.1.0"
