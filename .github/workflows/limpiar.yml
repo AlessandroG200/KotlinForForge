@@ -1,0 +1,23 @@
+name: Clean old packages
+on: workflow_dispatch
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
+    strategy:
+      max-parallel: 2
+      matrix:
+        package-name: [
+          kffmod, kfflang, kfflib, kotlinforforge,
+          kffmod-neoforge, kfflang-neoforge, kfflib-neoforge, kotlinforforge-neoforge
+        ]
+    steps:
+      - name: Limpiar KFF ${{ matrix.package-name }}
+        uses: actions/delete-package-versions@v5
+        continue-on-error: true
+        with:
+          package-name: dev.alessandro.${{ matrix.package-name }}
+          package-type: 'maven'
+          min-versions-to-keep: 4
